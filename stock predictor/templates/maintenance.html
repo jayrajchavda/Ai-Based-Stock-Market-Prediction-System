@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StockAI — Scheduled System Maintenance">
+    <meta name="theme-color" content="#060a14">
+    <title>StockAI — System Under Maintenance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-void: #060a14;
+            --bg-deep: #0b1222;
+            --bg-card: rgba(11, 18, 38, 0.55);
+            --border-dim: rgba(0, 102, 255, 0.12);
+            --border-focus: rgba(0, 102, 255, 0.4);
+            --text-primary: #e2e8f0;
+            --text-secondary: #8892b0;
+            --text-muted: #4a5568;
+            --accent: #0066ff;
+            --accent-bright: #3b82f6;
+            --cyan: #00d4ff;
+            --grad-accent: linear-gradient(135deg, #0044cc 0%, #0066ff 40%, #00d4ff 100%);
+            --radius-lg: 24px;
+            --radius-md: 12px;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-void);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ── Grid & Glow Background ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 102, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 102, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridShift 25s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle 600px at 50% 50%, rgba(0, 102, 255, 0.08) 0%, transparent 80%),
+                radial-gradient(circle 400px at 80% 20%, rgba(0, 212, 255, 0.04) 0%, transparent 80%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes gridShift {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50px); }
+        }
+
+        /* ── Glassmorphic Maintenance Card ── */
+        .maint-container {
+            position: relative;
+            z-index: 1;
+            max-width: 520px;
+            width: 100%;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px) saturate(1.3);
+            -webkit-backdrop-filter: blur(20px) saturate(1.3);
+            border: 1px solid var(--border-dim);
+            border-radius: var(--radius-lg);
+            padding: 48px 40px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 102, 255, 0.08);
+            animation: cardFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes cardFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── Dynamic Optimization Graphic ── */
+        .maint-graphic {
+            margin: 0 auto 32px;
+            position: relative;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid rgba(0, 212, 255, 0.15);
+            animation: ringPulse 3s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        .pulse-ring:nth-child(2) {
+            animation-delay: 1s;
+        }
+
+        .pulse-ring:nth-child(3) {
+            animation-delay: 2s;
+        }
+
+        .maint-icon-wrapper {
+            position: relative;
+            z-index: 2;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--grad-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(0, 102, 255, 0.4);
+            animation: floatIcon 6s ease-in-out infinite;
+        }
+
+        .maint-icon-wrapper i {
+            width: 36px;
+            height: 36px;
+            color: #ffffff;
+            animation: spinGear 12s linear infinite;
+        }
+
+        @keyframes ringPulse {
+            0% { transform: scale(0.6); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes spinGear {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ── Typography & Status ── */
+        .maint-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            text-decoration: none;
+        }
+
+        .brand-text {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: var(--grad-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .maint-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .maint-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: var(--font-mono);
+            margin-bottom: 32px;
+        }
+
+        .status-badge__dot {
+            width: 6px;
+            height: 6px;
+            background: #fbbf24;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #fbbf24;
+            animation: blinkDot 1.5s ease-in-out infinite;
+        }
+
+        @keyframes blinkDot {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* ── Support & Info ── */
+        .maint-footer {
+            border-top: 1px solid var(--border-dim);
+            padding-top: 24px;
+        }
+
+        .maint-footer p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .support-link {
+            color: var(--cyan);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .support-link:hover {
+            color: var(--accent-bright);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="maint-container">
+        <!-- Logo -->
+        <a href="#" class="maint-brand">
+            <span class="brand-text">StockAI</span>
+        </a>
+
+        <!-- Graphic -->
+        <div class="maint-graphic">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring"></div>
+            <div class="maint-icon-wrapper">
+                <i data-lucide="settings"></i>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <h1 class="maint-title">System Optimizing</h1>
+        
+        <div class="status-badge">
+            <span class="status-badge__dot"></span>
+            Scheduled Upgrades in Progress
+        </div>
+
+        <p class="maint-desc">
+            StockAI is undergoing critical architectural upgrades to improve predictive capabilities and dashboard performance. System administrators are actively monitoring the process. We will be back online shortly.
+        </p>
+
+        <!-- Footer -->
+        <div class="maint-footer">
+            <p>Need urgent trading assistance?</p>
+            <a href="mailto:support@stockai.local" class="support-link">Contact Admin Support</a>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
